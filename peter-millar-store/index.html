@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Peter Millar | Demo Storefront</title>
+<style>
+  :root { --navy:#071D49; --ink:#1d1d1f; --muted:#707070; --line:#e6e6e6; --cream:#f6f3ee; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"Helvetica Neue", Helvetica, Arial, sans-serif; color:var(--ink); background:#fff; }
+  a { color:inherit; text-decoration:none; }
+  .promo { background:var(--navy); color:#fff; text-align:center; font-size:13px; letter-spacing:.06em; padding:9px 12px; }
+  .util { display:flex; justify-content:space-between; align-items:center; font-size:12px; color:var(--muted); padding:8px 40px; border-bottom:1px solid var(--line); }
+  .util .who { color:var(--navy); font-weight:600; }
+  header { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; padding:22px 40px 14px; }
+  header .logo img { height:42px; display:block; }
+  header .icons { justify-self:end; display:flex; gap:22px; font-size:13px; color:var(--navy); }
+  nav { display:flex; justify-content:center; gap:34px; font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--navy); padding:10px 0 16px; border-bottom:1px solid var(--line); }
+  nav a:hover { text-decoration:underline; text-underline-offset:6px; }
+  .hero { display:grid; grid-template-columns:1.1fr .9fr; min-height:440px; background:linear-gradient(120deg,#0b2a63 0%, var(--navy) 55%, #031235 100%); color:#fff; }
+  .hero .copy { padding:72px 64px; display:flex; flex-direction:column; justify-content:center; gap:18px; }
+  .hero .eyebrow { font-size:12px; letter-spacing:.24em; text-transform:uppercase; opacity:.8; }
+  .hero h1 { font-size:46px; font-weight:300; line-height:1.1; letter-spacing:.01em; }
+  .hero p { font-size:16px; opacity:.85; max-width:440px; line-height:1.5; }
+  .hero .cta { display:flex; gap:12px; margin-top:8px; }
+  .btn { display:inline-block; padding:13px 26px; font-size:12px; letter-spacing:.14em; text-transform:uppercase; border:1px solid #fff; }
+  .btn.solid { background:#fff; color:var(--navy); }
+  .hero .art { display:flex; align-items:center; justify-content:center; }
+  .hero .art img { width:62%; opacity:.16; filter:invert(1); }
+  .account { background:var(--cream); padding:26px 40px; display:flex; gap:28px; align-items:center; flex-wrap:wrap; }
+  .account .hello { font-size:20px; color:var(--navy); font-weight:300; }
+  .chip { background:#fff; border:1px solid var(--line); padding:10px 14px; font-size:13px; }
+  .chip b { color:var(--navy); }
+  section.grid { padding:44px 40px 20px; }
+  section.grid h2 { font-weight:300; font-size:26px; color:var(--navy); margin-bottom:22px; }
+  .cards { display:grid; grid-template-columns:repeat(4,1fr); gap:22px; }
+  .card .ph { aspect-ratio:4/5; background:linear-gradient(160deg,#eef0f4,#dfe3ea); display:flex; align-items:center; justify-content:center; color:#9aa3b2; font-size:12px; letter-spacing:.14em; text-transform:uppercase; position:relative; }
+  .card .ph img { width:38%; opacity:.25; }
+  .card .tag { position:absolute; top:10px; left:10px; background:var(--navy); color:#fff; font-size:10px; letter-spacing:.12em; padding:4px 8px; }
+  .card .name { font-size:14px; margin-top:12px; }
+  .card .price { font-size:13px; color:var(--muted); margin-top:4px; }
+  .services { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; padding:30px 40px 56px; }
+  .svc { border:1px solid var(--line); padding:24px; }
+  .svc h3 { font-size:15px; color:var(--navy); margin-bottom:8px; font-weight:600; }
+  .svc p { font-size:13px; color:var(--muted); line-height:1.5; }
+  footer { background:var(--navy); color:#cfd6e6; padding:40px; display:grid; grid-template-columns:1.2fr 1fr 1fr 1fr; gap:24px; font-size:13px; }
+  footer img { height:34px; margin-bottom:12px; }
+  footer h4 { color:#fff; font-size:12px; letter-spacing:.14em; text-transform:uppercase; margin-bottom:10px; }
+  footer li { list-style:none; margin:6px 0; }
+  .demo-note { text-align:center; font-size:11px; color:#9aa3b2; padding:10px; background:#031235; }
+  @media (max-width:900px){ .hero{grid-template-columns:1fr} .hero .art{display:none} .cards{grid-template-columns:repeat(2,1fr)} .services,footer{grid-template-columns:1fr} nav{gap:16px;flex-wrap:wrap} }
+</style>
+</head>
+<body>
+  <div class="promo">Complimentary next-day shipping for Crown Rewards members &middot; Buy online, pick up in store</div>
+  <div class="util">
+    <span>Find a Store &middot; Customer Care &middot; Crown Rewards</span>
+    <span id="who" class="who"></span>
+  </div>
+  <header>
+    <div></div>
+    <a class="logo" href="#"><img src="../logos/peter-millar/pm-horizontal-logo-navy.png" alt="Peter Millar"></a>
+    <div class="icons"><span>Search</span><span>Account</span><span>Bag (0)</span></div>
+  </header>
+  <nav>
+    <a href="#">New Arrivals</a><a href="#">Men</a><a href="#">Women</a><a href="#">Golf</a><a href="#">G/FORE</a><a href="#">Gifts</a><a href="#">Stores</a>
+  </nav>
+
+  <div class="hero">
+    <div class="copy">
+      <div class="eyebrow">Winter Collection</div>
+      <h1>Crafted for the moments that matter.</h1>
+      <p>Performance fabrics, timeless tailoring and the G/FORE golf collection, wherever you shop: online, in store or with our concierge.</p>
+      <div class="cta"><a class="btn solid" href="#">Shop New Arrivals</a><a class="btn" href="#">Explore G/FORE</a></div>
+    </div>
+    <div class="art"><img src="../logos/peter-millar/pm-crown-seal-navy.png" alt=""></div>
+  </div>
+
+  <div class="account" id="account">
+    <div class="hello" id="hello"></div>
+    <div class="chip" id="tier"></div>
+    <div class="chip"><b>Order 00000197</b> &middot; Denver store, Dec 10</div>
+    <div class="chip"><b>Pickup</b> &middot; Peter Millar California</div>
+  </div>
+
+  <section class="grid">
+    <h2>Recommended for you</h2>
+    <div class="cards">
+      <div class="card"><div class="ph"><span class="tag">WISHLIST</span><img src="../logos/peter-millar/pm-crown-seal-navy.png" alt=""></div><div class="name">Quilted Jacket &middot; Navy</div><div class="price">$298</div></div>
+      <div class="card"><div class="ph"><img src="../logos/peter-millar/pm-crown-seal-navy.png" alt=""></div><div class="name">Performance Quarter-Zip &middot; Navy</div><div class="price">$145</div></div>
+      <div class="card"><div class="ph"><img src="../logos/peter-millar/pm-crown-seal-navy.png" alt=""></div><div class="name">Merino Crewneck Sweater &middot; Oatmeal</div><div class="price">$198</div></div>
+      <div class="card"><div class="ph"><span class="tag">G/FORE</span><img src="../logos/peter-millar/gfore-logo-small-navy.png" alt=""></div><div class="name">G/FORE Spikeless Golf Shoe &middot; White</div><div class="price">$225</div></div>
+    </div>
+  </section>
+
+  <div class="services">
+    <div class="svc"><h3>Buy online, pick up in store</h3><p>Order online and collect at your nearest Peter Millar store, often the same day.</p></div>
+    <div class="svc"><h3>Returns &amp; exchanges, anywhere</h3><p>Return or exchange online orders by mail or at any Peter Millar store.</p></div>
+    <div class="svc"><h3>Personalization</h3><p>Make it yours with G/FORE personalization on select golf bags and accessories.</p></div>
+  </div>
+
+  <footer>
+    <div><img src="../logos/peter-millar/pm-horizontal-logo-white.png" alt="Peter Millar"><div>Luxury apparel, everyday style.</div></div>
+    <div><h4>Customer Care</h4><ul><li>Order Status</li><li>Returns &amp; Exchanges</li><li>Shipping</li><li>Size Guide</li></ul></div>
+    <div><h4>Crown Rewards</h4><ul><li>Member Benefits</li><li>My Account</li><li>Gift Cards</li></ul></div>
+    <div><h4>Stores</h4><ul><li>Denver</li><li>California</li><li>New York</li><li>Raleigh</li></ul></div>
+  </footer>
+  <div class="demo-note">Demo storefront for illustration only. Not affiliated with or operated by Peter Millar.</div>
+
+<script>
+  // Demo shoppers. Default = Dave (Crown Rewards Gold). Use ?shopper=guest for an anonymous visitor.
+  var SHOPPERS = {
+    dave:  { name: "Dave Collins", email: "customer.service.de.mao+dave@gmail.com", created_at: 1609459200, tier: "Crown Rewards Gold" },
+    maya:  { name: "Maya Reyes",   email: "maya.reyes@example.com",                created_at: 1640995200, tier: "Crown Rewards Silver" }
+  };
+  var key = (new URLSearchParams(location.search).get("shopper") || "dave").toLowerCase();
+  var s = SHOPPERS[key];
+  if (s) {
+    document.getElementById("who").textContent = "Signed in as " + s.name;
+    document.getElementById("hello").textContent = "Welcome back, " + s.name.split(" ")[0] + ".";
+    document.getElementById("tier").innerHTML = "<b>" + s.tier + "</b> member";
+    if (key !== "dave") { document.querySelectorAll("#account .chip:nth-child(n+3)").forEach(function (e) { e.remove(); }); }
+  } else {
+    document.getElementById("who").textContent = "Sign in";
+    document.getElementById("account").style.display = "none";
+  }
+
+  // Fin Messenger (Intercom). Identifies the signed-in shopper by email so Fin can match the Salesforce record.
+  window.intercomSettings = Object.assign(
+    { api_base: "https://api-iam.intercom.io", app_id: "tu7dz97i", messenger_environment: "9gahbuhgtt" },
+    s ? { name: s.name, email: s.email, created_at: s.created_at } : {}
+  );
+  (function(){var w=window;var ic=w.Intercom;if(typeof ic==="function"){ic('update',w.intercomSettings);}else{var d=document;var i=function(){i.c(arguments);};i.q=[];i.c=function(args){i.q.push(args);};w.Intercom=i;var l=function(){var s=d.createElement('script');s.type='text/javascript';s.async=true;s.src='https://widget.intercom.io/widget/' + w.intercomSettings.app_id;var x=d.getElementsByTagName('script')[0];x.parentNode.insertBefore(s,x);};if(document.readyState==='complete'){l();}else if(w.attachEvent){w.attachEvent('onload',l);}else{w.addEventListener('load',l,false);}}})();
+</script>
+</body>
+</html>
