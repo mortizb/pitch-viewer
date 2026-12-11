@@ -6,130 +6,294 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Peter Millar | Demo Storefront</title>
 <style>
-  :root { --navy:#071D49; --ink:#1d1d1f; --muted:#707070; --line:#e6e6e6; --cream:#f6f3ee; }
+  :root { --navy:#071D49; --ink:#1d1d1f; --muted:#6f6f6f; --line:#e6e6e6; --cream:#f6f3ee; }
   * { box-sizing:border-box; margin:0; padding:0; }
   body { font-family:"Helvetica Neue", Helvetica, Arial, sans-serif; color:var(--ink); background:#fff; }
-  a { color:inherit; text-decoration:none; }
+  button { font:inherit; cursor:pointer; background:none; border:0; color:inherit; }
   .promo { background:var(--navy); color:#fff; text-align:center; font-size:13px; letter-spacing:.06em; padding:9px 12px; }
   .util { display:flex; justify-content:space-between; align-items:center; font-size:12px; color:var(--muted); padding:8px 40px; border-bottom:1px solid var(--line); }
+  .util button { font-size:12px; color:var(--muted); margin-right:14px; }
+  .util button:hover { color:var(--navy); text-decoration:underline; }
   .util .who { color:var(--navy); font-weight:600; }
-  header { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; padding:22px 40px 14px; }
+  header { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; padding:22px 40px 14px; gap:16px; }
   header .logo img { height:42px; display:block; }
+  .search { display:flex; align-items:center; border-bottom:1px solid var(--line); max-width:240px; }
+  .search input { border:0; outline:0; font-size:13px; padding:8px 4px; width:100%; }
   header .icons { justify-self:end; display:flex; gap:22px; font-size:13px; color:var(--navy); }
-  nav { display:flex; justify-content:center; gap:34px; font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--navy); padding:10px 0 16px; border-bottom:1px solid var(--line); }
-  nav a:hover { text-decoration:underline; text-underline-offset:6px; }
-  .hero { display:grid; grid-template-columns:1.1fr .9fr; min-height:440px; background:linear-gradient(120deg,#0b2a63 0%, var(--navy) 55%, #031235 100%); color:#fff; }
+  header .icons button:hover { text-decoration:underline; text-underline-offset:5px; }
+  nav { display:flex; justify-content:center; gap:30px; font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--navy); padding:10px 0 16px; border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  nav button { letter-spacing:.08em; text-transform:uppercase; font-size:13px; padding-bottom:4px; border-bottom:2px solid transparent; }
+  nav button.on, nav button:hover { border-bottom-color:var(--navy); }
+  .hero { display:grid; grid-template-columns:1.05fr .95fr; min-height:460px; background:var(--cream); }
   .hero .copy { padding:72px 64px; display:flex; flex-direction:column; justify-content:center; gap:18px; }
-  .hero .eyebrow { font-size:12px; letter-spacing:.24em; text-transform:uppercase; opacity:.8; }
-  .hero h1 { font-size:46px; font-weight:300; line-height:1.1; letter-spacing:.01em; }
-  .hero p { font-size:16px; opacity:.85; max-width:440px; line-height:1.5; }
-  .hero .cta { display:flex; gap:12px; margin-top:8px; }
-  .btn { display:inline-block; padding:13px 26px; font-size:12px; letter-spacing:.14em; text-transform:uppercase; border:1px solid #fff; }
-  .btn.solid { background:#fff; color:var(--navy); }
-  .hero .art { display:flex; align-items:center; justify-content:center; }
-  .hero .art img { width:62%; opacity:.16; filter:invert(1); }
-  .account { background:var(--cream); padding:26px 40px; display:flex; gap:28px; align-items:center; flex-wrap:wrap; }
-  .account .hello { font-size:20px; color:var(--navy); font-weight:300; }
-  .chip { background:#fff; border:1px solid var(--line); padding:10px 14px; font-size:13px; }
+  .hero .eyebrow { font-size:12px; letter-spacing:.24em; text-transform:uppercase; color:var(--muted); }
+  .hero h1 { font-size:46px; font-weight:300; line-height:1.1; color:var(--navy); }
+  .hero p { font-size:16px; color:#444; max-width:440px; line-height:1.5; }
+  .cta { display:flex; gap:12px; margin-top:8px; flex-wrap:wrap; }
+  .btn { display:inline-block; padding:13px 26px; font-size:12px; letter-spacing:.14em; text-transform:uppercase; border:1px solid var(--navy); color:var(--navy); }
+  .btn.solid { background:var(--navy); color:#fff; }
+  .btn:hover { opacity:.88; }
+  .hero .art { background:url("img/pursuit-quilted-jacket.jpg") center/cover no-repeat; }
+  .account { background:#fff; border-bottom:1px solid var(--line); padding:20px 40px; display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
+  .account .hello { font-size:20px; color:var(--navy); font-weight:300; margin-right:12px; }
+  .chip { border:1px solid var(--line); padding:9px 14px; font-size:13px; background:#fff; }
+  .chip:hover { border-color:var(--navy); }
   .chip b { color:var(--navy); }
-  section.grid { padding:44px 40px 20px; }
-  section.grid h2 { font-weight:300; font-size:26px; color:var(--navy); margin-bottom:22px; }
-  .cards { display:grid; grid-template-columns:repeat(4,1fr); gap:22px; }
-  .card .ph { aspect-ratio:4/5; background:linear-gradient(160deg,#eef0f4,#dfe3ea); display:flex; align-items:center; justify-content:center; color:#9aa3b2; font-size:12px; letter-spacing:.14em; text-transform:uppercase; position:relative; }
-  .card .ph img { width:38%; opacity:.25; }
+  section.grid { padding:40px 40px 20px; }
+  .gridhead { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:22px; }
+  .gridhead h2 { font-weight:300; font-size:26px; color:var(--navy); }
+  .gridhead span { font-size:13px; color:var(--muted); }
+  .cards { display:grid; grid-template-columns:repeat(4,1fr); gap:24px; }
+  .card { cursor:pointer; }
+  .card .ph { aspect-ratio:9/10; background:#f2f2f2 center/cover no-repeat; position:relative; }
   .card .tag { position:absolute; top:10px; left:10px; background:var(--navy); color:#fff; font-size:10px; letter-spacing:.12em; padding:4px 8px; }
   .card .name { font-size:14px; margin-top:12px; }
   .card .price { font-size:13px; color:var(--muted); margin-top:4px; }
+  .card:hover .name { text-decoration:underline; }
+  .empty { color:var(--muted); font-size:14px; padding:30px 0; display:none; }
   .services { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; padding:30px 40px 56px; }
-  .svc { border:1px solid var(--line); padding:24px; }
+  .svc { border:1px solid var(--line); padding:24px; text-align:left; display:block; width:100%; }
+  .svc:hover { border-color:var(--navy); }
   .svc h3 { font-size:15px; color:var(--navy); margin-bottom:8px; font-weight:600; }
   .svc p { font-size:13px; color:var(--muted); line-height:1.5; }
+  .svc .ask { margin-top:12px; font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--navy); }
   footer { background:var(--navy); color:#cfd6e6; padding:40px; display:grid; grid-template-columns:1.2fr 1fr 1fr 1fr; gap:24px; font-size:13px; }
   footer img { height:34px; margin-bottom:12px; }
   footer h4 { color:#fff; font-size:12px; letter-spacing:.14em; text-transform:uppercase; margin-bottom:10px; }
-  footer li { list-style:none; margin:6px 0; }
+  footer button { display:block; color:#cfd6e6; font-size:13px; margin:6px 0; text-align:left; }
+  footer button:hover { color:#fff; text-decoration:underline; }
   .demo-note { text-align:center; font-size:11px; color:#9aa3b2; padding:10px; background:#031235; }
-  @media (max-width:900px){ .hero{grid-template-columns:1fr} .hero .art{display:none} .cards{grid-template-columns:repeat(2,1fr)} .services,footer{grid-template-columns:1fr} nav{gap:16px;flex-wrap:wrap} }
+  /* overlays */
+  .scrim { position:fixed; inset:0; background:rgba(7,29,73,.35); display:none; z-index:50; }
+  .scrim.show { display:block; }
+  .drawer { position:fixed; top:0; right:0; height:100%; width:420px; max-width:92vw; background:#fff; z-index:60; transform:translateX(100%); transition:transform .25s ease; display:flex; flex-direction:column; }
+  .drawer.show { transform:none; }
+  .drawer .dh { display:flex; justify-content:space-between; align-items:center; padding:20px 24px; border-bottom:1px solid var(--line); }
+  .drawer .dh h3 { font-weight:400; color:var(--navy); font-size:18px; }
+  .drawer .db { padding:20px 24px; overflow:auto; flex:1; }
+  .x { font-size:22px; color:var(--muted); }
+  .order { border:1px solid var(--line); padding:16px; margin-bottom:14px; }
+  .order .oh { display:flex; justify-content:space-between; font-size:13px; margin-bottom:8px; }
+  .order .oh b { color:var(--navy); }
+  .order li { list-style:none; font-size:13px; color:#444; margin:6px 0; line-height:1.4; }
+  .order li span { color:var(--navy); font-weight:600; }
+  .order .askbtn { margin-top:10px; font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--navy); border:1px solid var(--navy); padding:8px 12px; }
+  .bagitem { display:grid; grid-template-columns:64px 1fr auto; gap:12px; align-items:center; padding:10px 0; border-bottom:1px solid var(--line); font-size:13px; }
+  .bagitem img { width:64px; height:70px; object-fit:cover; }
+  .modal { position:fixed; inset:0; display:none; align-items:center; justify-content:center; z-index:70; }
+  .modal.show { display:flex; }
+  .modal .box { background:#fff; width:820px; max-width:94vw; display:grid; grid-template-columns:1fr 1fr; }
+  .modal .img { background:#f2f2f2 center/cover no-repeat; min-height:440px; }
+  .modal .info { padding:32px; display:flex; flex-direction:column; gap:14px; position:relative; }
+  .modal .info .x { position:absolute; top:12px; right:16px; }
+  .modal h3 { font-weight:400; font-size:22px; color:var(--navy); }
+  .sizes { display:flex; gap:8px; flex-wrap:wrap; }
+  .sizes button { border:1px solid var(--line); padding:8px 12px; font-size:13px; min-width:44px; }
+  .sizes button.on { border-color:var(--navy); background:var(--navy); color:#fff; }
+  .stock { font-size:13px; color:var(--muted); }
+  .toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:var(--navy); color:#fff; padding:12px 20px; font-size:13px; z-index:80; display:none; }
+  @media (max-width:900px){ .hero{grid-template-columns:1fr} .hero .art{min-height:280px} .cards{grid-template-columns:repeat(2,1fr)} .services,footer{grid-template-columns:1fr} .modal .box{grid-template-columns:1fr} header{grid-template-columns:1fr auto} .search{display:none} }
 </style>
 </head>
 <body>
   <div class="promo">Complimentary next-day shipping for Crown Rewards members &middot; Buy online, pick up in store</div>
   <div class="util">
-    <span>Find a Store &middot; Customer Care &middot; Crown Rewards</span>
+    <span><button data-ask="Where is the nearest Peter Millar store, and what are its hours?">Find a Store</button><button data-ask="Hi, I need help from Customer Care.">Customer Care</button><button data-ask="How do Crown Rewards points and tiers work?">Crown Rewards</button></span>
     <span id="who" class="who"></span>
   </div>
   <header>
-    <div></div>
-    <a class="logo" href="#"><img src="../logos/peter-millar/pm-horizontal-logo-navy.png" alt="Peter Millar"></a>
-    <div class="icons"><span>Search</span><span>Account</span><span>Bag (0)</span></div>
+    <div class="search"><input id="q" type="search" placeholder="Search"></div>
+    <a class="logo" href="./"><img src="../logos/peter-millar/pm-horizontal-logo-navy.png" alt="Peter Millar"></a>
+    <div class="icons"><button id="btnAccount">Account</button><button id="btnBag">Bag (<span id="bagCount">0</span>)</button></div>
   </header>
-  <nav>
-    <a href="#">New Arrivals</a><a href="#">Men</a><a href="#">Women</a><a href="#">Golf</a><a href="#">G/FORE</a><a href="#">Gifts</a><a href="#">Stores</a>
+  <nav id="nav">
+    <button data-cat="all" class="on">All</button><button data-cat="new">New Arrivals</button><button data-cat="outerwear">Outerwear</button><button data-cat="tops">Tops</button><button data-cat="pants">Pants</button><button data-cat="footwear">Footwear</button><button data-cat="gfore">G/FORE</button>
   </nav>
 
   <div class="hero">
     <div class="copy">
       <div class="eyebrow">Winter Collection</div>
       <h1>Crafted for the moments that matter.</h1>
-      <p>Performance fabrics, timeless tailoring and the G/FORE golf collection, wherever you shop: online, in store or with our concierge.</p>
-      <div class="cta"><a class="btn solid" href="#">Shop New Arrivals</a><a class="btn" href="#">Explore G/FORE</a></div>
+      <p>Performance fabrics, timeless tailoring and golf-ready style, wherever you shop: online, in store or with our concierge.</p>
+      <div class="cta"><button class="btn solid" data-jump="new">Shop New Arrivals</button><button class="btn" data-jump="footwear">Shop Footwear</button></div>
     </div>
-    <div class="art"><img src="../logos/peter-millar/pm-crown-seal-navy.png" alt=""></div>
+    <div class="art" role="img" aria-label="Pursuit Quilted Jacket"></div>
   </div>
 
   <div class="account" id="account">
     <div class="hello" id="hello"></div>
-    <div class="chip" id="tier"></div>
-    <div class="chip"><b>Order 00000197</b> &middot; Denver store, Dec 10</div>
-    <div class="chip"><b>Pickup</b> &middot; Peter Millar California</div>
+    <button class="chip" id="tier"></button>
+    <button class="chip" data-order="00000197"><b>Order 00000197</b> &middot; Denver store, Dec 10</button>
+    <button class="chip" data-order="00000197"><b>Pickup ready</b> &middot; Peter Millar California</button>
+    <button class="chip" data-order="00000199"><b>G/FORE personalized bag</b> &middot; In production</button>
   </div>
 
-  <section class="grid">
-    <h2>Recommended for you</h2>
-    <div class="cards">
-      <div class="card"><div class="ph"><span class="tag">WISHLIST</span><img src="../logos/peter-millar/pm-crown-seal-navy.png" alt=""></div><div class="name">Quilted Jacket &middot; Navy</div><div class="price">$298</div></div>
-      <div class="card"><div class="ph"><img src="../logos/peter-millar/pm-crown-seal-navy.png" alt=""></div><div class="name">Performance Quarter-Zip &middot; Navy</div><div class="price">$145</div></div>
-      <div class="card"><div class="ph"><img src="../logos/peter-millar/pm-crown-seal-navy.png" alt=""></div><div class="name">Merino Crewneck Sweater &middot; Oatmeal</div><div class="price">$198</div></div>
-      <div class="card"><div class="ph"><span class="tag">G/FORE</span><img src="../logos/peter-millar/gfore-logo-small-navy.png" alt=""></div><div class="name">G/FORE Spikeless Golf Shoe &middot; White</div><div class="price">$225</div></div>
-    </div>
+  <section class="grid" id="shop">
+    <div class="gridhead"><h2 id="gridTitle">Shop all</h2><span id="gridCount"></span></div>
+    <div class="cards" id="cards"></div>
+    <div class="empty" id="empty">No products match your search.</div>
   </section>
 
   <div class="services">
-    <div class="svc"><h3>Buy online, pick up in store</h3><p>Order online and collect at your nearest Peter Millar store, often the same day.</p></div>
-    <div class="svc"><h3>Returns &amp; exchanges, anywhere</h3><p>Return or exchange online orders by mail or at any Peter Millar store.</p></div>
-    <div class="svc"><h3>Personalization</h3><p>Make it yours with G/FORE personalization on select golf bags and accessories.</p></div>
+    <button class="svc" data-ask="Where is my order?"><h3>Where's my order?</h3><p>Track online and in-store orders, including items shipped to your home from another location.</p><div class="ask">Ask Fin &rarr;</div></button>
+    <button class="svc" data-ask="I'd like to return or exchange an item."><h3>Returns &amp; exchanges, anywhere</h3><p>Return or exchange online orders by mail or at any Peter Millar store.</p><div class="ask">Ask Fin &rarr;</div></button>
+    <button class="svc" data-ask="I have a question about my personalized G/FORE golf bag."><h3>Personalization</h3><p>Check the status of personalized G/FORE golf bags and accessories.</p><div class="ask">Ask Fin &rarr;</div></button>
   </div>
 
   <footer>
     <div><img src="../logos/peter-millar/pm-horizontal-logo-white.png" alt="Peter Millar"><div>Luxury apparel, everyday style.</div></div>
-    <div><h4>Customer Care</h4><ul><li>Order Status</li><li>Returns &amp; Exchanges</li><li>Shipping</li><li>Size Guide</li></ul></div>
-    <div><h4>Crown Rewards</h4><ul><li>Member Benefits</li><li>My Account</li><li>Gift Cards</li></ul></div>
-    <div><h4>Stores</h4><ul><li>Denver</li><li>California</li><li>New York</li><li>Raleigh</li></ul></div>
+    <div><h4>Customer Care</h4><button data-ask="Where is my order?">Order Status</button><button data-ask="What is your return and exchange policy?">Returns &amp; Exchanges</button><button data-ask="What shipping options do you offer?">Shipping</button><button data-ask="Can you help me find the right size?">Size Guide</button></div>
+    <div><h4>Crown Rewards</h4><button data-ask="What are the Crown Rewards member benefits?">Member Benefits</button><button id="footAccount">My Account</button><button data-ask="How do I check my gift card balance?">Gift Cards</button></div>
+    <div><h4>Stores</h4><button data-ask="What are the hours for the Denver store?">Denver</button><button data-ask="What are the hours for the California store?">California</button><button data-ask="What are the hours for the New York store?">New York</button><button data-ask="What are the hours for the Raleigh store?">Raleigh</button></div>
   </footer>
   <div class="demo-note">Demo storefront for illustration only. Not affiliated with or operated by Peter Millar.</div>
 
+  <div class="scrim" id="scrim"></div>
+  <aside class="drawer" id="accountDrawer">
+    <div class="dh"><h3>My orders</h3><button class="x" data-close>&times;</button></div>
+    <div class="db" id="ordersBody"></div>
+  </aside>
+  <aside class="drawer" id="bagDrawer">
+    <div class="dh"><h3>Your bag</h3><button class="x" data-close>&times;</button></div>
+    <div class="db" id="bagBody"></div>
+  </aside>
+  <div class="modal" id="modal">
+    <div class="box">
+      <div class="img" id="mImg"></div>
+      <div class="info">
+        <button class="x" data-close>&times;</button>
+        <h3 id="mName"></h3>
+        <div id="mPrice" style="color:var(--muted)"></div>
+        <div style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)">Size</div>
+        <div class="sizes" id="mSizes"></div>
+        <div class="stock" id="mStock"></div>
+        <button class="btn solid" id="mAdd">Add to bag</button>
+        <button class="btn" id="mAsk">Ask Fin about this item</button>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+
 <script>
-  // Demo shoppers. Default = Dave (Crown Rewards Gold). Use ?shopper=guest for an anonymous visitor.
+  var PRODUCTS = [
+    {id:"camberfly", name:"Camberfly Sneaker", price:198, img:"camberfly-sneaker", cat:["footwear","new"], sizes:["9","9.5","10","10.5","11","12"], low:{"11":"Sold out in Denver. Ships free from another location."}},
+    {id:"pursuit", name:"Pursuit Quilted Jacket", price:298, img:"pursuit-quilted-jacket", cat:["outerwear","new"], tag:"WISHLIST", sizes:["S","M","L","XL","XXL"]},
+    {id:"chatham", name:"Chatham Cotton Cashmere Shirt Jacket", price:398, img:"chatham-shirt-jacket", cat:["outerwear","new"], sizes:["S","M","L","XL"]},
+    {id:"albatross", name:"Albatross Cotton-Blend Pique Quarter-Zip", price:178, img:"albatross-quarter-zip", cat:["tops"], sizes:["S","M","L","XL","XXL"]},
+    {id:"autumncrest", name:"Autumn Crest Honeycomb Crewneck Sweater", price:235, img:"autumn-crest-crewneck", cat:["tops","new"], sizes:["S","M","L","XL"]},
+    {id:"dorset", name:"Dorset Sweater Polo", price:350, img:"dorset-sweater-polo", cat:["tops"], sizes:["M","L","XL"]},
+    {id:"weekendwake", name:"Weekend Wake Performance Jersey Polo", price:125, img:"weekend-wake-polo", cat:["tops","gfore"], sizes:["S","M","L","XL","XXL"]},
+    {id:"eb66", name:"eb66 Performance Five-Pocket Pant", price:178, img:"eb66-five-pocket-pant", cat:["pants"], sizes:["30","32","34","36","38"]},
+    {id:"sateen", name:"Signature Sateen Five-Pocket Pant", price:188, img:"signature-sateen-pant", cat:["pants"], sizes:["30","32","34","36"]},
+    {id:"fuse", name:"Fuse Hybrid Vest", price:235, img:"fuse-hybrid-vest", cat:["outerwear","gfore"], sizes:["S","M","L","XL"]},
+    {id:"essex", name:"Essex Vest", price:248, img:"essex-vest", cat:["outerwear"], sizes:["S","M","L","XL"]},
+    {id:"odeon", name:"Odeon Sneaker", price:198, img:"odeon-sneaker", cat:["footwear","gfore"], sizes:["9","10","10.5","11","12"]}
+  ];
+  var ORDERS = [
+    {num:"00000197", title:"Denver store &middot; Dec 10 &middot; with Riley", total:"$684.90 (10OFFPM applied)", lines:[
+      ["Canvas pant", "Taken home from Peter Millar Denver"],
+      ["Camberfly Sneaker, size 11", "Shipped free next-day from our distribution center (UPS 1Z9PM0110811000011), arriving today"],
+      ["Leather weekender bag", "Ready for pickup at Peter Millar California"]], ask:"Where are my sneakers from order 00000197?"},
+    {num:"00000198", title:"Online &middot; Dec 1", total:"$413.00", lines:[
+      ["Pursuit Quilted Jacket, Olive L", "Delivered Dec 4"],["Performance polo, Navy L","Delivered Dec 4"]], ask:"The jacket from order 00000198 is the wrong color. Can I exchange it?"},
+    {num:"00000199", title:"G/FORE &middot; Dec 5", total:"$480.00", lines:[
+      ["G/FORE personalized golf bag, \"D. COLLINS\"", "In production"],["G/FORE golf glove","Ships with the bag"]], ask:"What's the status of my personalized G/FORE golf bag (order 00000199)?"}
+  ];
   var SHOPPERS = {
-    dave:  { name: "Dave Collins", email: "customer.service.de.mao+dave@gmail.com", created_at: 1609459200, tier: "Crown Rewards Gold" },
-    maya:  { name: "Maya Reyes",   email: "maya.reyes@example.com",                created_at: 1640995200, tier: "Crown Rewards Silver" }
+    dave: { name:"Dave Collins", email:"customer.service.de.mao+dave@gmail.com", created_at:1609459200, tier:"Crown Rewards Gold" },
+    maya: { name:"Maya Reyes", email:"maya.reyes@example.com", created_at:1640995200, tier:"Crown Rewards Silver" }
   };
+  // Messenger Security is enforced in Intercom. Add per-user hashes here to sign shoppers in automatically;
+  // without a hash the Messenger opens anonymously and Fin asks for an email or order number.
+  var USER_HASH = {};
+
+  var $ = function (s) { return document.querySelector(s); };
   var key = (new URLSearchParams(location.search).get("shopper") || "dave").toLowerCase();
-  var s = SHOPPERS[key];
-  if (s) {
-    document.getElementById("who").textContent = "Signed in as " + s.name;
-    document.getElementById("hello").textContent = "Welcome back, " + s.name.split(" ")[0] + ".";
-    document.getElementById("tier").innerHTML = "<b>" + s.tier + "</b> member";
-    if (key !== "dave") { document.querySelectorAll("#account .chip:nth-child(n+3)").forEach(function (e) { e.remove(); }); }
-  } else {
-    document.getElementById("who").textContent = "Sign in";
-    document.getElementById("account").style.display = "none";
+  var shopper = SHOPPERS[key];
+  var bag = [];
+  var cat = "all";
+
+  function toast(msg) { var t = $("#toast"); t.textContent = msg; t.style.display = "block"; clearTimeout(t._h); t._h = setTimeout(function () { t.style.display = "none"; }, 2200); }
+  function ask(text) {
+    if (typeof window.Intercom === "function") { window.Intercom("showNewMessage", text); }
+    else { toast("Fin is loading. Try again in a moment."); }
+  }
+  function closeAll() { ["#accountDrawer","#bagDrawer"].forEach(function (s) { $(s).classList.remove("show"); }); $("#modal").classList.remove("show"); $("#scrim").classList.remove("show"); }
+  function openDrawer(id) { closeAll(); $(id).classList.add("show"); $("#scrim").classList.add("show"); }
+
+  function renderGrid() {
+    var q = ($("#q").value || "").trim().toLowerCase();
+    var list = PRODUCTS.filter(function (p) { return (cat === "all" || p.cat.indexOf(cat) >= 0) && (!q || p.name.toLowerCase().indexOf(q) >= 0); });
+    $("#cards").innerHTML = list.map(function (p) {
+      return '<div class="card" data-id="' + p.id + '"><div class="ph" style="background-image:url(img/' + p.img + '.jpg)">' + (p.tag ? '<span class="tag">' + p.tag + '</span>' : '') + '</div><div class="name">' + p.name + '</div><div class="price">$' + p.price + '</div></div>';
+    }).join("");
+    $("#empty").style.display = list.length ? "none" : "block";
+    var labels = {all:"Shop all", new:"New arrivals", outerwear:"Outerwear", tops:"Tops", pants:"Pants", footwear:"Footwear", gfore:"Golf & G/FORE"};
+    $("#gridTitle").textContent = q ? 'Results for "' + q + '"' : labels[cat];
+    $("#gridCount").textContent = list.length + " items";
+  }
+  function setCat(c, scroll) {
+    cat = c; document.querySelectorAll("#nav button").forEach(function (b) { b.classList.toggle("on", b.dataset.cat === c); });
+    renderGrid(); if (scroll) $("#shop").scrollIntoView({behavior:"smooth"});
+  }
+  var current = null, size = null;
+  function openProduct(id) {
+    current = PRODUCTS.filter(function (p) { return p.id === id; })[0]; size = null;
+    $("#mImg").style.backgroundImage = "url(img/" + current.img + ".jpg)";
+    $("#mName").textContent = current.name; $("#mPrice").textContent = "$" + current.price;
+    $("#mSizes").innerHTML = current.sizes.map(function (s) { return '<button data-size="' + s + '">' + s + '</button>'; }).join("");
+    $("#mStock").textContent = "Select a size to check availability.";
+    closeAll(); $("#modal").classList.add("show"); $("#scrim").classList.add("show");
+  }
+  function renderBag() {
+    $("#bagCount").textContent = bag.length;
+    $("#bagBody").innerHTML = bag.length ? bag.map(function (b) { return '<div class="bagitem"><img src="img/' + b.img + '.jpg" alt=""><div>' + b.name + '<br><span style="color:var(--muted)">Size ' + b.size + '</span></div><div>$' + b.price + '</div></div>'; }).join("") +
+      '<div style="margin-top:16px;font-size:14px">Subtotal <b style="float:right">$' + bag.reduce(function (a, b) { return a + b.price; }, 0) + '</b></div><button class="btn solid" style="width:100%;margin-top:16px" onclick="toast(\'Checkout is disabled in this demo.\')">Checkout</button>'
+      : '<p style="color:var(--muted);font-size:14px">Your bag is empty.</p>';
+  }
+  function renderOrders() {
+    $("#ordersBody").innerHTML = (shopper && key === "dave") ? ORDERS.map(function (o) {
+      return '<div class="order" id="o' + o.num + '"><div class="oh"><b>Order ' + o.num + '</b><span>' + o.total + '</span></div><div style="font-size:12px;color:var(--muted);margin-bottom:6px">' + o.title + '</div><ul>' +
+        o.lines.map(function (l) { return '<li><span>' + l[0] + '</span><br>' + l[1] + '</li>'; }).join("") + '</ul><button class="askbtn" data-ask="' + o.ask.replace(/"/g, "&quot;") + '">Ask Fin about this order</button></div>';
+    }).join("") : '<p style="color:var(--muted);font-size:14px">Sign in to see your orders, or ask Fin with your order number.</p><button class="askbtn" style="margin-top:12px" data-ask="Where is my order?">Ask Fin</button>';
   }
 
-  // Fin Messenger (Intercom). Identifies the signed-in shopper by email so Fin can match the Salesforce record.
+  // shopper header
+  if (shopper) {
+    $("#who").textContent = "Signed in as " + shopper.name;
+    $("#hello").textContent = "Welcome back, " + shopper.name.split(" ")[0] + ".";
+    $("#tier").innerHTML = "<b>" + shopper.tier + "</b> member";
+    if (key !== "dave") document.querySelectorAll("#account [data-order]").forEach(function (e) { e.remove(); });
+  } else { $("#who").textContent = "Sign in"; $("#account").style.display = "none"; }
+
+  // events
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest("[data-ask],[data-cat],[data-jump],[data-id],[data-size],[data-close],[data-order],#btnAccount,#footAccount,#btnBag,#mAdd,#mAsk,#tier,#scrim");
+    if (!t) return;
+    if (t.dataset.ask) { closeAll(); return ask(t.dataset.ask); }
+    if (t.dataset.cat) return setCat(t.dataset.cat, true);
+    if (t.dataset.jump) return setCat(t.dataset.jump, true);
+    if (t.dataset.id) return openProduct(t.dataset.id);
+    if (t.dataset.close !== undefined || t.id === "scrim") return closeAll();
+    if (t.dataset.order) { openDrawer("#accountDrawer"); var el = document.getElementById("o" + t.dataset.order); if (el) el.scrollIntoView(); return; }
+    if (t.dataset.size) {
+      size = t.dataset.size; document.querySelectorAll("#mSizes button").forEach(function (b) { b.classList.toggle("on", b === t); });
+      $("#mStock").textContent = (current.low && current.low[size]) ? current.low[size] : "In stock online and at Peter Millar Denver."; return;
+    }
+    if (t.id === "btnAccount" || t.id === "footAccount" || t.id === "tier") return openDrawer("#accountDrawer");
+    if (t.id === "btnBag") { renderBag(); return openDrawer("#bagDrawer"); }
+    if (t.id === "mAdd") { if (!size) return toast("Please select a size."); bag.push({name:current.name, img:current.img, price:current.price, size:size}); renderBag(); closeAll(); return toast(current.name + " (size " + size + ") added to bag"); }
+    if (t.id === "mAsk") { var p = current; closeAll(); return ask("Do you have the " + p.name + (size ? " in size " + size : "") + "?"); }
+  });
+  $("#q").addEventListener("input", function () { renderGrid(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeAll(); });
+  renderGrid(); renderOrders(); renderBag();
+
+  // Fin Messenger (Intercom)
+  var hash = shopper ? USER_HASH[shopper.email] : null;
   window.intercomSettings = Object.assign(
-    { api_base: "https://api-iam.intercom.io", app_id: "tu7dz97i", messenger_environment: "9gahbuhgtt" },
-    s ? { name: s.name, email: s.email, created_at: s.created_at } : {}
+    { api_base:"https://api-iam.intercom.io", app_id:"tu7dz97i", messenger_environment:"9gahbuhgtt" },
+    (shopper && hash) ? { name:shopper.name, email:shopper.email, created_at:shopper.created_at, user_hash:hash } : {}
   );
   (function(){var w=window;var ic=w.Intercom;if(typeof ic==="function"){ic('update',w.intercomSettings);}else{var d=document;var i=function(){i.c(arguments);};i.q=[];i.c=function(args){i.q.push(args);};w.Intercom=i;var l=function(){var s=d.createElement('script');s.type='text/javascript';s.async=true;s.src='https://widget.intercom.io/widget/' + w.intercomSettings.app_id;var x=d.getElementsByTagName('script')[0];x.parentNode.insertBefore(s,x);};if(document.readyState==='complete'){l();}else if(w.attachEvent){w.attachEvent('onload',l);}else{w.addEventListener('load',l,false);}}})();
 </script>
