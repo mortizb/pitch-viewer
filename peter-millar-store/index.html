@@ -208,7 +208,7 @@
   // Use ?shopper=guest for an anonymous visitor.
   var USER_HASH = {};
   // Signed Messenger JWTs (HS256, user_id + email + exp), generated off-page. Paste per-shopper tokens here.
-  var USER_JWT = { dave: "" };
+  var USER_JWT = { dave: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiY3VzdG9tZXIuc2VydmljZS5kZS5tYW8rZGF2ZUBnbWFpbC5jb20iLCJlbWFpbCI6ImN1c3RvbWVyLnNlcnZpY2UuZGUubWFvK2RhdmVAZ21haWwuY29tIiwiaWF0IjoxNzk3NDgxNDE3LCJleHAiOjE4MDAwNzM0MTd9.14OfcxyKuxl_tZbBdNWLvKILUyNMufaydf1oFCmqqzA" };
 
   var $ = function (s) { return document.querySelector(s); };
   var key = (new URLSearchParams(location.search).get("shopper") || "dave").toLowerCase();
