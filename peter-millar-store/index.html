@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Peter Millar | Demo Storefront</title>
+<title>Peter Millar | Luxury Apparel, Everyday Style</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root { --navy:#071D49; --ink:#1d1d1f; --muted:#6f6f6f; --line:#e6e6e6; --cream:#f6f3ee; }
   * { box-sizing:border-box; margin:0; padding:0; }
@@ -92,33 +93,109 @@
   .sizes button.on { border-color:var(--navy); background:var(--navy); color:#fff; }
   .stock { font-size:13px; color:var(--muted); }
   .toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:var(--navy); color:#fff; padding:12px 20px; font-size:13px; z-index:80; display:none; }
+  /* petermillar.com homepage replica */
+  .promo { font-size:12px; letter-spacing:.04em; padding:10px 12px; }
+  .topbar { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; padding:20px 40px 10px; }
+  .topbar .left { display:flex; gap:26px; font-size:14px; color:#333; align-items:center; }
+  .topbar .left button { display:flex; gap:7px; align-items:center; font-size:14px; color:#333; }
+  .topbar .logo { text-align:center; }
+  .topbar .logo img { height:30px; display:block; margin:0 auto; }
+  .topbar .logo .sub { font-family:Georgia,"Times New Roman",serif; font-size:11px; letter-spacing:.14em; color:var(--navy); margin-top:4px; }
+  .topbar .logo .sub i { letter-spacing:0; font-size:12px; }
+  .topbar .right { justify-self:end; display:flex; gap:22px; align-items:center; color:#333; font-size:14px; }
+  .topbar .right .search { border:0; max-width:none; gap:8px; }
+  .topbar .right .search input { width:90px; font-size:14px; padding:4px 0; border-bottom:1px solid transparent; }
+  .topbar .right .search input:focus { width:180px; border-bottom-color:var(--line); }
+  .ico { width:22px; height:22px; stroke:#333; fill:none; stroke-width:1.6; }
+  .icobtn { position:relative; display:flex; }
+  .icobtn .badge { position:absolute; top:-6px; right:-8px; background:var(--navy); color:#fff; font-size:10px; border-radius:9px; min-width:16px; height:16px; line-height:16px; text-align:center; }
+  nav#nav { gap:32px; font-size:14px; font-weight:500; color:#333; padding:12px 0 14px; border-bottom:0; letter-spacing:.06em; }
+  nav#nav button { font-size:14px; letter-spacing:.06em; color:#444; font-weight:500; }
+  nav#nav button.new { color:#c4472b; }
+  .vhero { position:relative; width:100%; aspect-ratio:32/11; overflow:hidden; background:#1b1b1b; }
+  .vhero video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .vhero .shade { position:absolute; inset:0; background:linear-gradient(90deg,rgba(0,0,0,.38),rgba(0,0,0,.12) 55%,rgba(0,0,0,0)); }
+  .vhero .frame { position:absolute; left:12.4%; top:50%; transform:translateY(-50%); width:25.3%; aspect-ratio:640/522; background:url(img/home/holiday-frame.png) center/contain no-repeat; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; color:#fff; }
+  .vhero .frame h1 { font-family:"Cinzel","Academy Engraved LET",Georgia,serif; font-weight:400; font-size:clamp(22px,2.7vw,40px); letter-spacing:.19em; margin-right:-.19em; color:#fff; line-height:1; }
+  .vhero .frame p { font-size:clamp(11px,1.15vw,16px); letter-spacing:.24em; margin-top:10px; color:#e9e4d8; }
+  .vhero .frame .gold { margin-top:clamp(14px,2vw,28px); background:#b49a4c; color:#fff; font-size:clamp(11px,1vw,14px); letter-spacing:.12em; padding:clamp(10px,1.2vw,17px) clamp(26px,4.2vw,58px); }
+  .vhero .frame .gold:hover { background:#9e8640; }
+  .vhero .mute { position:absolute; right:18px; bottom:16px; color:#fff; font-size:12px; letter-spacing:.1em; background:rgba(0,0,0,.35); padding:6px 10px; }
+  .gifts { padding:56px 0 40px; }
+  .gifts h2 { text-align:center; font-weight:300; font-size:34px; color:var(--navy); font-family:Georgia,"Times New Roman",serif; margin-bottom:6px; }
+  .gifts .subtabs { text-align:center; font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin-bottom:28px; }
+  .gifts .subtabs button { margin:0 12px; padding-bottom:4px; letter-spacing:.12em; border-bottom:1px solid transparent; }
+  .gifts .subtabs button.on { color:var(--navy); border-bottom-color:var(--navy); }
+  .rail { position:relative; padding:0 40px; }
+  .track { display:grid; grid-auto-flow:column; grid-auto-columns:calc((100% - 72px)/4); gap:24px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; scroll-behavior:smooth; }
+  .track::-webkit-scrollbar { display:none; }
+  .gtile { scroll-snap-align:start; cursor:pointer; }
+  .gtile .ph { aspect-ratio:3/4; background:#f4f4f4 center/cover no-repeat; position:relative; }
+  .gtile .ph .alt { position:absolute; inset:0; background:center/cover no-repeat; opacity:0; transition:opacity .25s; }
+  .gtile:hover .ph .alt { opacity:1; }
+  .gtile .name { font-size:14px; margin-top:12px; color:#222; }
+  .gtile .price { font-size:14px; color:#222; margin-top:4px; }
+  .gtile .sw { font-size:12px; color:var(--muted); margin-top:4px; }
+  .arrow { position:absolute; top:38%; width:42px; height:42px; border-radius:50%; background:#fff; box-shadow:0 2px 10px rgba(0,0,0,.15); font-size:20px; color:var(--navy); z-index:2; }
+  .arrow.l { left:14px; } .arrow.r { right:14px; }
+  .duo { display:grid; grid-template-columns:1fr 1fr; gap:24px; padding:24px 40px 40px; }
+  .duo .tile { position:relative; aspect-ratio:1308/736; background:center/cover no-repeat; display:flex; align-items:flex-end; cursor:pointer; }
+  .duo .tile .txt { padding:32px; color:#fff; background:linear-gradient(0deg,rgba(0,0,0,.45),rgba(0,0,0,0)); width:100%; }
+  .duo h3, .band h2, .half h2 { font-family:Georgia,"Times New Roman",serif; font-weight:400; }
+  .duo h3 { font-size:30px; }
+  .duo p { font-size:15px; margin:8px 0 14px; max-width:420px; line-height:1.45; }
+  .ul { font-size:12px; letter-spacing:.14em; text-transform:uppercase; border-bottom:1px solid currentColor; padding-bottom:3px; color:inherit; }
+  .band { position:relative; aspect-ratio:2680/1160; background:center/cover no-repeat; display:flex; align-items:center; margin-bottom:24px; }
+  .band .txt { padding:0 8%; color:#fff; max-width:640px; }
+  .band .eyebrow { font-family:Georgia,serif; font-style:italic; font-size:30px; text-transform:lowercase; }
+  .band h2 { font-size:clamp(30px,4vw,58px); letter-spacing:.06em; text-transform:uppercase; line-height:1.05; margin:4px 0 12px; }
+  .band p { font-size:16px; line-height:1.5; margin-bottom:18px; }
+  .band.dark .txt { color:#fff; text-shadow:0 1px 12px rgba(0,0,0,.35); }
+  .half { display:grid; grid-template-columns:1fr 1fr; align-items:center; }
+  .half .img { aspect-ratio:1; background:center/cover no-repeat; }
+  .half .txt { padding:0 12%; }
+  .half h2 { font-size:40px; letter-spacing:.06em; color:var(--navy); text-transform:uppercase; }
+  .half p { font-size:16px; color:#444; line-height:1.55; margin:14px 0 22px; max-width:420px; }
+  .half .btn { border-color:var(--navy); }
+  .locator { position:relative; aspect-ratio:1800/600; background:url(img/home/store-locator.jpg) center/cover no-repeat; display:flex; align-items:center; justify-content:center; text-align:center; margin-top:40px; }
+  .locator .txt { background:rgba(255,255,255,.92); padding:34px 44px; max-width:560px; }
+  .locator h2 { font-family:Georgia,serif; font-weight:400; font-size:26px; color:var(--navy); margin-bottom:16px; line-height:1.3; }
+  @media (max-width:900px){ .vhero{aspect-ratio:1/1} .vhero .frame{left:50%;transform:translate(-50%,-50%);width:70%} .track{grid-auto-columns:46%} .duo,.half{grid-template-columns:1fr} .topbar{padding:14px 18px} .topbar .left{display:none} nav#nav{gap:16px;font-size:12px;overflow-x:auto;flex-wrap:nowrap;justify-content:flex-start;padding:10px 18px} }
   @media (max-width:900px){ .hero{grid-template-columns:1fr} .hero .art{min-height:280px} .cards{grid-template-columns:repeat(2,1fr)} .services,footer{grid-template-columns:1fr} .modal .box{grid-template-columns:1fr} header{grid-template-columns:1fr auto} .search{display:none} }
 </style>
 </head>
 <body>
-  <div class="promo">Complimentary next-day shipping for Crown Rewards members &middot; Buy online, pick up in store</div>
-  <div class="util">
-    <span><button data-ask="Where is the nearest Peter Millar store, and what are its hours?">Find a Store</button><button data-ask="Hi, I need help from Customer Care.">Customer Care</button><button data-ask="How do Crown Rewards points and tiers work?">Crown Rewards</button></span>
-    <span id="who" class="who"></span>
+  <div class="promo">Complimentary Express Shipping on Orders Over $500</div>
+  <div class="topbar">
+    <div class="left">
+      <button data-ask="Where is the nearest Peter Millar store, and what are its hours?"><svg class="ico" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Stores</button>
+      <button><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>US $</button>
+    </div>
+    <a class="logo" href="./"><img src="../logos/peter-millar/pm-horizontal-logo-navy.png" alt="Peter Millar"><div class="sub">25 YEARS OF <i>Craft</i></div></a>
+    <div class="right">
+      <label class="search"><svg class="ico" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input id="q" type="search" placeholder="Search"></label>
+      <button class="icobtn" id="btnAccount" title="Account"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button>
+      <button class="icobtn" id="btnBag" title="Bag"><svg class="ico" viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="badge" id="bagCount">0</span></button>
+    </div>
   </div>
-  <header>
-    <div class="search"><input id="q" type="search" placeholder="Search"></div>
-    <a class="logo" href="./"><img src="../logos/peter-millar/pm-horizontal-logo-navy.png" alt="Peter Millar"></a>
-    <div class="icons"><button id="btnAccount">Account</button><button id="btnBag">Bag (<span id="bagCount">0</span>)</button></div>
-  </header>
+  <span id="who" class="who" style="display:none"></span>
   <nav id="nav">
-    <button data-cat="all" class="on">All</button><button data-cat="new">New Arrivals</button><button data-cat="outerwear">Outerwear</button><button data-cat="tops">Tops</button><button data-cat="pants">Pants</button><button data-cat="footwear">Footwear</button><button data-cat="gfore">G/FORE</button>
+    <button data-cat="new" class="new">New</button><button data-cat="all">Men</button><button data-cat="all">Women</button><button data-cat="all">Kids</button><button data-cat="footwear">Shoes</button><button data-cat="gfore">Golf</button><button data-cat="tops">Cashmere</button><button data-cat="all">Game Day</button><button data-gift="1">Gift Guide</button>
   </nav>
 
-  <div class="hero">
-    <div class="copy">
-      <div class="eyebrow">Winter Collection</div>
-      <h1>Crafted for the moments that matter.</h1>
-      <p>Performance fabrics, timeless tailoring and golf-ready style, wherever you shop: online, in store or with our concierge.</p>
-      <div class="cta"><button class="btn solid" data-jump="new">Shop New Arrivals</button><button class="btn" data-jump="footwear">Shop Footwear</button></div>
+  <section class="vhero">
+    <video id="heroVid" autoplay muted loop playsinline preload="auto" poster="img/home/hero-poster.jpg">
+      <source src="img/home/hero-mobile.mp4" type="video/mp4" media="(max-width: 900px)">
+      <source src="img/home/hero-desktop.mp4" type="video/mp4">
+    </video>
+    <div class="shade"></div>
+    <div class="frame">
+      <h1>HOLIDAY</h1>
+      <p>GIFT GUIDE</p>
+      <button class="gold" data-gift="1">SHOP NOW</button>
     </div>
-    <div class="art" role="img" aria-label="Pursuit Quilted Jacket"></div>
-  </div>
+    <button class="mute" id="pauseVid">PAUSE</button>
+  </section>
 
   <div class="account" id="account">
     <div class="hello" id="hello"></div>
@@ -127,6 +204,28 @@
     <button class="chip" data-order="00000197"><b>Pickup ready</b> &middot; Peter Millar California</button>
     <button class="chip" data-order="00000199"><b>G/FORE personalized bag</b> &middot; In production</button>
   </div>
+
+  <section class="gifts" id="gifts">
+    <h2>Top Gifts for Him</h2>
+    <div class="subtabs"><button class="on">For Him</button><button>For Her</button><button>Under $200</button><button>Stocking Stuffers</button></div>
+    <div class="rail">
+      <button class="arrow l" data-rail="-1">&lsaquo;</button>
+      <div class="track" id="giftTrack"></div>
+      <button class="arrow r" data-rail="1">&rsaquo;</button>
+    </div>
+  </section>
+
+  <div class="duo">
+    <div class="tile" data-gift="1" style="background-image:url(img/home/timeless.jpg)"><div class="txt"><h3>Timeless Gifts</h3><p>Modern reinterpretations of casual American designs. Timeless styles that make easy gifts.</p><span class="ul">Shop Gifts</span></div></div>
+    <div class="tile" data-jump="new" style="background-image:url(img/home/just-landed.png)"><div class="txt"><h3>Just Landed</h3><p>Our latest batch of new styles just landed on the site. Stop by and see what&rsquo;s new.</p><span class="ul">Shop New Arrivals</span></div></div>
+  </div>
+
+  <div class="band dark" style="background-image:url(img/home/playoff.jpg)"><div class="txt"><div class="eyebrow">dressed for</div><h2>The Playoff</h2><p>The road to the championship is set. Take your style up a notch for the biggest games of the season.</p><button class="ul" data-jump="all">Shop Game Day</button></div></div>
+
+  <div class="band dark" style="background-image:url(img/home/soft-jackets.jpg)"><div class="txt"><div class="eyebrow">sophisticated</div><h2>Soft Jackets</h2><p>Refined designs to look your best through the holidays and beyond.</p><button class="ul" data-jump="outerwear">Shop Soft Jackets</button></div></div>
+
+  <div class="half"><div class="txt"><h2>Outerwear</h2><p>Reimagined favorites stand alongside luxury coats and technical jackets.</p><button class="btn" data-jump="outerwear">Shop Outerwear</button></div><div class="img" style="background-image:url(img/home/outerwear.jpg)"></div></div>
+  <div class="half"><div class="img" style="background-image:url(img/home/quarter-zips.jpg)"></div><div class="txt"><h2>Quarter-Zips</h2><p>From casual weekend styles and elevated designs to performance gear for the course.</p><button class="btn" data-jump="tops">Shop Layers</button></div></div>
 
   <section class="grid" id="shop">
     <div class="gridhead"><h2 id="gridTitle">Shop all</h2><span id="gridCount"></span></div>
@@ -139,6 +238,8 @@
     <button class="svc" data-ask="I'd like to return or exchange an item."><h3>Returns &amp; exchanges, anywhere</h3><p>Return or exchange online orders by mail or at any Peter Millar store.</p><div class="ask">Ask Fin &rarr;</div></button>
     <button class="svc" data-ask="I have a question about my personalized G/FORE golf bag."><h3>Personalization</h3><p>Check the status of personalized G/FORE golf bags and accessories.</p><div class="ask">Ask Fin &rarr;</div></button>
   </div>
+
+  <section class="locator"><div class="txt"><h2>Find A Peter Millar Store Or Specialty Retail Partner Near You</h2><button class="btn solid" data-ask="Where is the nearest Peter Millar store, and what are its hours?">Find a Store</button></div></section>
 
   <footer>
     <div><img src="../logos/peter-millar/pm-horizontal-logo-white.png" alt="Peter Millar"><div>Luxury apparel, everyday style.</div></div>
@@ -189,6 +290,19 @@
     {id:"essex", name:"Essex Vest", price:248, img:"essex-vest", cat:["outerwear"], sizes:["S","M","L","XL"]},
     {id:"odeon", name:"Odeon Sneaker", price:198, img:"odeon-sneaker", cat:["footwear","gfore"], sizes:["9","10","10.5","11","12"]}
   ];
+  var GIFTS = [
+    ["MS27XS34_ALM","Voyager Cashmere-Silk Saddle Shoulder Quarter Zip",598,"tops"],["MF26XW11LTX_BAYLF","Excursionist Flex Gingham Sport Shirt",285,"tops"],
+    ["ME0XB00FB_OAT","Surge Performance Trouser",198,"pants"],["MF26XF100_DRFTW","Suffolk Suede Driver",295,"footwear"],["ME0Z02_NAV","Suffolk Coat",278,"outerwear"],
+    ["MF26W40LTBP_NAV","Wayne Performance Twill Sport Shirt",175,"tops"],["MF26B46_STO","Crown Cotton Canvas Five-Pocket Pant",188,"pants"],["MA26EF02_NAV","Drift Classic Nubuck Sneaker",228,"footwear"],
+    ["MF26S03_FRPRS","Autumn Crest Suede Trim Quarter-Zip",265,"tops"],["MF26W11LTS_GRPSD","Atlas Crown Lite Cotton-Stretch Sport Shirt",175,"tops"],["MF26XA02A_ESP","Crafted Woven Belt",175,"tops"],
+    ["MF26B40FB_MDNNV","Signature Sateen Five-Pocket Pant",188,"pants"],["MF26Z01_BOR","Essex Vest",248,"outerwear"],["MF26XS12_NAV","Dorset Sweater Polo",350,"tops"],
+    ["MF26W02LTB_GRPSD","Liam Crown Soft Twill Sport Shirt",175,"tops"],["ME0XB90FB_DIND","Vintage Washed Five-Pocket Denim",228,"pants"],["MF26XF40_KHA","Camden Chelsea Boot",350,"footwear"],
+    ["MF26W65LTS_BRI","Preston Performance Flannel Sport Shirt",175,"tops"],["MF26S44_STO","Autumn Crest Honeycomb Crewneck Sweater",235,"tops"],["MF26B29_OLI","Classic Comfort Corduroy Five Pocket Pant",188,"pants"]
+  ];
+  GIFTS.forEach(function (g) {
+    var sz = g[3] === "footwear" ? ["9","9.5","10","10.5","11","12"] : g[3] === "pants" ? ["30","32","34","36","38"] : ["S","M","L","XL","XXL"];
+    PRODUCTS.push({id:g[0], name:g[1], price:g[2], img:"home/gifts/" + g[0], alt:"home/gifts/" + g[0] + "_ALT", cat:["gifts", g[3]], sizes:sz, gift:true});
+  });
   var ORDERS = [
     {num:"00000197", title:"Denver store &middot; with Riley", total:"$684.90 (10OFFPM applied)", lines:[
       ["Canvas pant", "Taken home from Peter Millar Denver"],
@@ -211,7 +325,7 @@
   var USER_JWT = { dave: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiY3VzdG9tZXIuc2VydmljZS5kZS5tYW8rZGF2ZUBnbWFpbC5jb20iLCJlbWFpbCI6ImN1c3RvbWVyLnNlcnZpY2UuZGUubWFvK2RhdmVAZ21haWwuY29tIiwiaWF0IjoxNzk3NDgxNDE3LCJleHAiOjE4MDAwNzM0MTd9.14OfcxyKuxl_tZbBdNWLvKILUyNMufaydf1oFCmqqzA" };
 
   var $ = function (s) { return document.querySelector(s); };
-  var key = (new URLSearchParams(location.search).get("shopper") || "dave").toLowerCase();
+  var key = (new URLSearchParams(location.search).get("shopper") || "guest").toLowerCase(); // anonymous by default: Fin identifies the shopper by email or order number in chat
   var shopper = SHOPPERS[key];
   var bag = [];
   var cat = "all";
@@ -226,12 +340,12 @@
 
   function renderGrid() {
     var q = ($("#q").value || "").trim().toLowerCase();
-    var list = PRODUCTS.filter(function (p) { return (cat === "all" || p.cat.indexOf(cat) >= 0) && (!q || p.name.toLowerCase().indexOf(q) >= 0); });
+    var list = PRODUCTS.filter(function (p) { return ((cat === "all" && !p.gift) || p.cat.indexOf(cat) >= 0) && (!q || p.name.toLowerCase().indexOf(q) >= 0); });
     $("#cards").innerHTML = list.map(function (p) {
       return '<div class="card" data-id="' + p.id + '"><div class="ph" style="background-image:url(img/' + p.img + '.jpg)">' + (p.tag ? '<span class="tag">' + p.tag + '</span>' : '') + '</div><div class="name">' + p.name + '</div><div class="price">$' + p.price + '</div></div>';
     }).join("");
     $("#empty").style.display = list.length ? "none" : "block";
-    var labels = {all:"Shop all", new:"New arrivals", outerwear:"Outerwear", tops:"Tops", pants:"Pants", footwear:"Footwear", gfore:"Golf & G/FORE"};
+    var labels = {gifts:"Holiday gift guide", all:"Shop all", new:"New arrivals", outerwear:"Outerwear", tops:"Tops", pants:"Pants", footwear:"Footwear", gfore:"Golf & G/FORE"};
     $("#gridTitle").textContent = q ? 'Results for "' + q + '"' : labels[cat];
     $("#gridCount").textContent = list.length + " items";
   }
@@ -242,7 +356,7 @@
   var current = null, size = null;
   function openProduct(id) {
     current = PRODUCTS.filter(function (p) { return p.id === id; })[0]; size = null;
-    $("#mImg").style.backgroundImage = "url(img/" + current.img + ".jpg)";
+    $("#mImg").style.backgroundImage = "url(img/" + current.img + ".jpg)"; $("#mImg").style.backgroundSize = "cover";
     $("#mName").textContent = current.name; $("#mPrice").textContent = "$" + current.price;
     $("#mSizes").innerHTML = current.sizes.map(function (s) { return '<button data-size="' + s + '">' + s + '</button>'; }).join("");
     $("#mStock").textContent = "Select a size to check availability.";
@@ -254,11 +368,16 @@
       '<div style="margin-top:16px;font-size:14px">Subtotal <b style="float:right">$' + bag.reduce(function (a, b) { return a + b.price; }, 0) + '</b></div><button class="btn solid" style="width:100%;margin-top:16px" onclick="toast(\'Checkout is disabled in this demo.\')">Checkout</button>'
       : '<p style="color:var(--muted);font-size:14px">Your bag is empty.</p>';
   }
+  function renderGifts() {
+    $("#giftTrack").innerHTML = PRODUCTS.filter(function (p) { return p.gift; }).map(function (p) {
+      return '<div class="gtile" data-id="' + p.id + '"><div class="ph" style="background-image:url(img/' + p.img + '.jpg)"><div class="alt" style="background-image:url(img/' + p.alt + '.jpg)"></div></div><div class="name">' + p.name + '</div><div class="price">$' + p.price + '</div></div>';
+    }).join("");
+  }
   function renderOrders() {
     $("#ordersBody").innerHTML = (shopper && key === "dave") ? ORDERS.map(function (o) {
       return '<div class="order" id="o' + o.num + '"><div class="oh"><b>Order ' + o.num + '</b><span>' + o.total + '</span></div><div style="font-size:12px;color:var(--muted);margin-bottom:6px">' + o.title + '</div><ul>' +
         o.lines.map(function (l) { return '<li><span>' + l[0] + '</span><br>' + l[1] + '</li>'; }).join("") + '</ul><button class="askbtn" data-ask="' + o.ask.replace(/"/g, "&quot;") + '">Ask Fin about this order</button></div>';
-    }).join("") : '<p style="color:var(--muted);font-size:14px">Sign in to see your orders, or ask Fin with your order number.</p><button class="askbtn" style="margin-top:12px" data-ask="Where is my order?">Ask Fin</button>';
+    }).join("") : '<p style="color:var(--muted);font-size:14px;line-height:1.5">Track any order without signing in. Ask Fin and share the email or order number you used, online or in store.</p><button class="askbtn" style="margin-top:12px" data-ask="Where is my order?">Track my order with Fin</button>';
   }
 
   // shopper header
@@ -271,8 +390,11 @@
 
   // events
   document.addEventListener("click", function (e) {
-    var t = e.target.closest("[data-ask],[data-cat],[data-jump],[data-id],[data-size],[data-close],[data-order],#btnAccount,#footAccount,#btnBag,#mAdd,#mAsk,#tier,#scrim");
+    var t = e.target.closest("[data-gift],[data-rail],#pauseVid,[data-ask],[data-cat],[data-jump],[data-id],[data-size],[data-close],[data-order],#btnAccount,#footAccount,#btnBag,#mAdd,#mAsk,#tier,#scrim");
     if (!t) return;
+    if (t.dataset.gift) { closeAll(); return $("#gifts").scrollIntoView({behavior:"smooth"}); }
+    if (t.dataset.rail) { var tr = $("#giftTrack"); tr.scrollBy({left: tr.clientWidth * Number(t.dataset.rail), behavior:"smooth"}); return; }
+    if (t.id === "pauseVid") { var v = $("#heroVid"); if (v.paused) { v.play(); t.textContent = "PAUSE"; } else { v.pause(); t.textContent = "PLAY"; } return; }
     if (t.dataset.ask) { closeAll(); return ask(t.dataset.ask); }
     if (t.dataset.cat) return setCat(t.dataset.cat, true);
     if (t.dataset.jump) return setCat(t.dataset.jump, true);
@@ -290,7 +412,7 @@
   });
   $("#q").addEventListener("input", function () { renderGrid(); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeAll(); });
-  renderGrid(); renderOrders(); renderBag();
+  renderGrid(); renderGifts(); renderOrders(); renderBag();
 
   // Fin Messenger (Intercom). Messenger Security is enforced: signed-in shoppers boot with a signed JWT.
   var jwt = shopper ? USER_JWT[key] : null;
