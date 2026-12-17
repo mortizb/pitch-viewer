@@ -207,6 +207,8 @@
   // Requires Messenger Security OFF in Intercom, or add a per-user hash below if security stays on.
   // Use ?shopper=guest for an anonymous visitor.
   var USER_HASH = {};
+  // Signed Messenger JWTs (HS256, user_id + email + exp), generated off-page. Paste per-shopper tokens here.
+  var USER_JWT = { dave: "" };
 
   var $ = function (s) { return document.querySelector(s); };
   var key = (new URLSearchParams(location.search).get("shopper") || "dave").toLowerCase();
@@ -290,11 +292,11 @@
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeAll(); });
   renderGrid(); renderOrders(); renderBag();
 
-  // Fin Messenger (Intercom)
-  var hash = shopper ? USER_HASH[shopper.email] : null;
+  // Fin Messenger (Intercom). Messenger Security is enforced: signed-in shoppers boot with a signed JWT.
+  var jwt = shopper ? USER_JWT[key] : null;
   window.intercomSettings = Object.assign(
     { api_base:"https://api-iam.intercom.io", app_id:"tu7dz97i", messenger_environment:"9gahbuhgtt" },
-    shopper ? Object.assign({ name:shopper.name, email:shopper.email, created_at:shopper.created_at }, hash ? { user_hash:hash } : {}) : {}
+    (shopper && jwt) ? { intercom_user_jwt: jwt, name: shopper.name } : {}
   );
   (function(){var w=window;var ic=w.Intercom;if(typeof ic==="function"){ic('update',w.intercomSettings);}else{var d=document;var i=function(){i.c(arguments);};i.q=[];i.c=function(args){i.q.push(args);};w.Intercom=i;var l=function(){var s=d.createElement('script');s.type='text/javascript';s.async=true;s.src='https://widget.intercom.io/widget/' + w.intercomSettings.app_id;var x=d.getElementsByTagName('script')[0];x.parentNode.insertBefore(s,x);};if(document.readyState==='complete'){l();}else if(w.attachEvent){w.attachEvent('onload',l);}else{w.addEventListener('load',l,false);}}})();
 </script>
