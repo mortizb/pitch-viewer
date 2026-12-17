@@ -416,6 +416,11 @@
 
   // Fin Messenger (Intercom). Messenger Security is enforced: signed-in shoppers boot with a signed JWT.
   var jwt = shopper ? USER_JWT[key] : null;
+  // Anonymous visitors: drop any earlier identified Fin session so Fin must verify the shopper in chat.
+  if (!jwt) {
+    document.cookie.split(";").forEach(function (c) { var n = c.split("=")[0].trim(); if (n.indexOf("intercom-") === 0) { document.cookie = n + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/"; document.cookie = n + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=" + location.hostname; document.cookie = n + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=." + location.hostname.split(".").slice(-2).join("."); } });
+    try { Object.keys(localStorage).forEach(function (k) { if (k.toLowerCase().indexOf("intercom") >= 0) localStorage.removeItem(k); }); } catch (e) {}
+  }
   window.intercomSettings = Object.assign(
     { api_base:"https://api-iam.intercom.io", app_id:"tu7dz97i", messenger_environment:"9gahbuhgtt" },
     (shopper && jwt) ? { intercom_user_jwt: jwt, name: shopper.name } : {}
